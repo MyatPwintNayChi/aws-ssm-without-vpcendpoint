@@ -95,3 +95,6 @@ Once the plugin installation finishes,
 ### To connect to private instance 01 and 02
 
 ![SSM_session_for_private_instance_01and02](/images/ssm_session.png)
+
+### When to choose without VPC Endpoints instead:
+If your private instances already require a NAT Gateway for outbound internet access (such as pulling OS updates, packages, or container images) and strict air-gapped network isolation is not a compliance requirement. In dev, staging, or small-to-moderate multi-AZ environments, reusing an existing NAT Gateway to reach the public AWS SSM endpoints avoids paying hourly charges for three separate interface endpoints (ssm, ssmmessages, and ec2messages) across every Availability Zone while keeping the network setup simple with minimal data processing overhead.
